@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buea Job Access | Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero {
+            background: linear-gradient(rgba(11, 15, 25, 0.9), rgba(11, 15, 25, 0.95)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+        body.light-theme .hero {
+            background: linear-gradient(rgba(2, 159, 91, 0.9), rgba(248, 250, 252, 0.95)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+        }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 1.5rem; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .hero h1 span { color: var(--accent-green); }
+        .hero p { color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto 2.5rem auto; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; margin-top: -3rem; position: relative; z-index: 10; }
+        .stat-card { background: var(--bg-surface); border: 1px solid var(--border-color); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+        .stat-card h2 { font-size: 2.5rem; color: var(--accent-green); margin-bottom: 0.5rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2.5rem; }
+        .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+        .cat-card { background: var(--bg-surface); padding: 2rem 1rem; text-align: center; border-radius: var(--radius-lg); border: 1px solid var(--border-color); cursor: pointer; box-shadow: var(--shadow); }
+        .cat-card:hover { border-color: var(--accent-green); transform: translateY(-4px); }
+        .cat-card i { font-size: 1.75rem; color: var(--accent-green); margin-bottom: 1rem; }
+        .cta-banner { background: linear-gradient(135deg, var(--accent-green), var(--accent-green-hover)); color: white; padding: 4rem; border-radius: var(--radius-lg); text-align: center; margin: 4rem 0; box-shadow: var(--shadow); }
+        .cta-banner h2 { font-size: 2.25rem; margin-bottom: 1rem; }
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); margin-top: -1rem; padding: 0 1rem; }
+            .hero h1 { font-size: 2.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-bar">
+            <a href="index.html" class="brand-identity">
+                <i class="fa-solid fa-briefcase brand-icon"></i> Buea Job Access
+            </a>
+            <ul class="menu-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="jobs.html">Find Jobs</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+                <li><a href="job%20listing.html">Post a Job</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle-btn" aria-label="Toggle structural layout mode"><i class="fa-regular fa-sun"></i></button>
+                <a href="jobs.html" class="btn-primary">Get Started</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Find Your Next Opportunity in <span>Buea</span></h1>
+            <p>Connecting students, graduates, and skilled youth with startups, NGOs, and employers across the Southwest Region.</p>
+            <div style="max-width: 600px; margin: 0 auto; display: flex; gap: 1rem; background: var(--bg-surface); padding: 0.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); box-shadow: var(--shadow);">
+                <input type="text" placeholder="Search job title or company keyword..." class="form-control" style="background: transparent; border: none; padding-left: 1rem;" onfocus="this.placeholder=''" onblur="this.placeholder='Search job title or company keyword...'">
+                <a href="jobs.html" class="btn-primary" style="padding: 0 2rem;"><i class="fa-solid fa-magnifying-glass"></i></a>
+            </div>
+        </section>
+
+        <div class="section-container">
+            <div class="stats-grid">
+                <div class="stat-card"><h2>6+</h2><p style="color:var(--text-muted)">Jobs Open</p></div>
+                <div class="stat-card"><h2>3+</h2><p style="color:var(--text-muted)">Talents</p></div>
+                <div class="stat-card"><h2>13+</h2><p style="color:var(--text-muted)">Partners</p></div>
+                <div class="stat-card"><h2>1+</h2><p style="color:var(--text-muted)">Placements</p></div>
+            </div>
+
+            <section style="margin-top: 6rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <h2>Featured Positions</h2>
+                        <p style="color:var(--text-muted)">Hand-picked allocations active today</p>
+                    </div>
+                    <a href="jobs.html" style="color:var(--accent-green); text-decoration:none; font-weight:600;">View All Listings →</a>
+                </div>
+
+                <div class="grid-3" id="featured-jobs-wrapper">
+                    <div class="job-card" data-description="Build user-facing features using HTML, CSS and JavaScript; collaborate with designers to create responsive interfaces and improve page performance.">
+                        <h3>Junior Frontend Developer</h3>
+                        <p style="color:var(--accent-green); font-size:0.9rem; font-weight:500;">TechNova Cameroon</p>
+                        <div class="badge-group">
+                            <span class="badge badge-time"><i class="fa-regular fa-clock"></i> Full-time</span>
+                            <span class="badge badge-cat"><i class="fa-solid fa-code"></i> Technology</span>
+                        </div>
+                        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">Build user-facing features using HTML, CSS and JavaScript; collaborate with designers to create responsive interfaces and improve page performance.</p>
+                        <a href="Jobs%20details.html" class="job-detail-link" style="color:var(--accent-green); text-decoration:none; font-weight:600; font-size:0.9rem;">View Job Details →</a>
+                    </div>
+
+                    <div class="job-card" data-description="Develop and run community engagement programs, liaise with local partners, and collect field data to support conservation and outreach initiatives.">
+                        <h3>Community Outreach Coordinator</h3>
+                        <p style="color:var(--accent-green); font-size:0.9rem; font-weight:500;">Green Earth Initiative</p>
+                        <div class="badge-group">
+                            <span class="badge badge-time"><i class="fa-regular fa-clock"></i> Part-time</span>
+                            <span class="badge badge-cat"><i class="fa-solid fa-leaf"></i> NGO</span>
+                        </div>
+                        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">Coordinate regional outreach networks, ecological data reporting structures, and local community communication parameters.</p>
+                        <a href="Jobs%20details.html" class="job-detail-link" style="color:var(--accent-green); text-decoration:none; font-weight:600; font-size:0.9rem;">View Job Details →</a>
+                    </div>
+
+                    <div class="job-card" data-description="Execute social media and content campaigns, analyze engagement metrics, and assist with SEO and marketplace growth activities.">
+                        <h3>Digital Marketing Intern</h3>
+                        <p style="color:var(--accent-green); font-size:0.9rem; font-weight:500;">Buea E-Commerce Hub</p>
+                        <div class="badge-group">
+                            <span class="badge badge-time"><i class="fa-regular fa-clock"></i> Internship</span>
+                            <span class="badge badge-cat"><i class="fa-solid fa-chart-simple"></i> Marketing</span>
+                        </div>
+                        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">Support strategic growth pipelines via electronic delivery networks, social analysis matrix indexing, and visibility tracking.</p>
+                        <a href="Jobs%20details.html" class="job-detail-link" style="color:var(--accent-green); text-decoration:none; font-weight:600; font-size:0.9rem;">View Job Details →</a>
+                    </div>
+                </div>
+            </section>
+
+            <section style="margin-top: 5rem;">
+                <h2 style="text-align:center;">Browse Categories</h2>
+                <p style="text-align:center; color:var(--text-muted)">Isolate listings by explicit professional vertical</p>
+                <div class="cat-grid">
+                    <div class="cat-card" onclick="window.location.href='jobs.html'"><i class="fa-solid fa-laptop-code"></i><h4>Tech</h4><span style="color:var(--text-muted);font-size:0.8rem">45 Jobs</span></div>
+                    <div class="cat-card" onclick="window.location.href='jobs.html'"><i class="fa-solid fa-bullhorn"></i><h4>Marketing</h4><span style="color:var(--text-muted);font-size:0.8rem">32 Jobs</span></div>
+                    <div class="cat-card" onclick="window.location.href='jobs.html'"><i class="fa-solid fa-heart-pulse"></i><h4>Health</h4><span style="color:var(--text-muted);font-size:0.8rem">28 Jobs</span></div>
+                    <div class="cat-card" onclick="window.location.href='jobs.html'"><i class="fa-solid fa-graduation-cap"></i><h4>Education</h4><span style="color:var(--text-muted);font-size:0.8rem">24 Jobs</span></div>
+                    <div class="cat-card" onclick="window.location.href='jobs.html'"><i class="fa-solid fa-palette"></i><h4>Design</h4><span style="color:var(--text-muted);font-size:0.8rem">19 Jobs</span></div>
+                    <div class="cat-card" onclick="window.location.href='jobs.html'"><i class="fa-solid fa-hands-holding-child"></i><h4>NGO</h4><span style="color:var(--text-muted);font-size:0.8rem">15 Jobs</span></div>
+                </div>
+            </section>
+
+            <div class="cta-banner">
+                <h2>Ready to Accelerate Your Career?</h2>
+                <p style="margin-bottom:2rem; opacity:0.95;">Join thousands of local university students who established paths within the economy.</p>
+                <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+                    <a href="jobs.html" class="btn-secondary" style="background:white; color:#0b0f19; border:none;">Explore Directories</a>
+                    <a href="job%20listing.html" class="btn-secondary" style="background:transparent; border-color:white; color:white;">Deploy Asset Posting</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="brand-identity"><i class="fa-solid fa-briefcase brand-icon"></i> Buea Job Access</a>
+                <p>Connecting students and graduates in Buea with meaningful employment opportunities, bridging the gap between talent and opportunity.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="faq.html">FAQ Core</a></li>
+                    <li><a href="Contact.html">Inquiries</a></li>
+                    <li><a href="jobs.html">Directories</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Employers</h4>
+                <ul>
+                    <li><a href="job%20listing.html">Post a Position</a></li>
+                    <li><a href="about.html#testimonies">Case Successes</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Hub Context</h4>
+                <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i> Buea, Southwest, CM</div>
+                <div class="footer-contact-item"><i class="fa-regular fa-envelope"></i> access@bueajobs.cm</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Buea Job Access. Built with standard clean code principles.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
